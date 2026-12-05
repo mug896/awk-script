@@ -760,8 +760,7 @@ awk <span class="hljs-string">&apos;{ printf &quot;(%s) (%s) (%s)\n&quot;,$1,$2,
 (<span class="hljs-number">111</span>) (<span class="hljs-number">222</span>) (<span class="hljs-number">333</span>)
 (<span class="hljs-number">111</span> <span class="hljs-number">222</span> <span class="hljs-number">333</span>)           <span class="hljs-comment"># $1=$1 &#xB97C; &#xC2E4;&#xD589;&#xD558;&#xBA74; $0 &#xAC12;&#xC774; &#xC7AC;&#xC124;&#xC815; &#xB41C;&#xB2E4;.</span>
 </code></pre>
-<p>&#xB2E4;&#xC74C;&#xC740; <code>$0=$0</code> &#xC640; <code>$1=$1</code> &#xB97C; &#xB3D9;&#xC2DC;&#xC5D0; &#xC0AC;&#xC6A9;&#xD558;&#xB294; &#xACBD;&#xC6B0;&#xC778;&#xB370;&#xC694;.
-&#xC704;&#xCE58;&#xD558;&#xB294; &#xC21C;&#xC11C;&#xC5D0; &#xB530;&#xB77C; &#xACB0;&#xACFC;&#xAC00; &#xB2EC;&#xB77C;&#xC9C0;&#xB294; &#xAC83;&#xC744; &#xBCFC; &#xC218; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;.</p>
+<p>&#xB2E4;&#xC74C;&#xC740; <code>$0=$0</code> &#xC640; <code>$1=$1</code> &#xB97C; &#xB3D9;&#xC2DC;&#xC5D0; &#xC0AC;&#xC6A9;&#xD558;&#xB294; &#xACBD;&#xC6B0;&#xC778;&#xB370;&#xC694;.<br>&#xC704;&#xCE58;&#xD558;&#xB294; &#xC21C;&#xC11C;&#xC5D0; &#xB530;&#xB77C; &#xACB0;&#xACFC;&#xAC00; &#xB2EC;&#xB77C;&#xC9C0;&#xB294; &#xAC83;&#xC744; &#xBCFC; &#xC218; &#xC788;&#xC2B5;&#xB2C8;&#xB2E4;.</p>
 <pre><code class="lang-bash">$ <span class="hljs-built_in">echo</span> <span class="hljs-string">&apos;aa=11,bb=22,cc=33&apos;</span> | 
 awk <span class="hljs-string">&apos;{ printf &quot;(%s) (%s) (%s)\n&quot;, $1,$2,$3 
        FS=&quot;=&quot;; OFS=&quot;@&quot;; $0=$0; $1=$1
