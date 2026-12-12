@@ -935,17 +935,16 @@ awk <span class="hljs-string">&apos;{ print $1; print $2; print NF }&apos;</span
     FS = FS
 }
 function check() {
-
-    using_fs   = (PROCINFO[&quot;FS&quot;] == &quot;FS&quot;)
-    using_fw   = (PROCINFO[&quot;FS&quot;] == &quot;FIELDWIDTHS&quot;)
-    using_fpat = (PROCINFO[&quot;FS&quot;] == &quot;FPAT&quot;)
-
-    if (using_fs)
-        print &quot;using FS&quot;
-    else if (using_fw)
-        print &quot;using FIELDWIDTHS&quot;
-    else if (using_fpat)
-        print &quot;using FPAT&quot;
+    switch (PROCINFO[&quot;FS&quot;]) {
+        case &quot;FS&quot; :
+            print &quot;using FS&quot;
+            break
+        case &quot;FIELDWIDTHS&quot; :
+            print &quot;using FIELDWIDTHS&quot;
+            break
+        case &quot;FPAT&quot; :
+            print &quot;using FPAT&quot;
+    }
 }&apos;</span> 
 using FS
 using FIELDWIDTHS
@@ -966,17 +965,16 @@ $ seq <span class="hljs-number">10</span> | awk <span class="hljs-string">&apos;
     check()
 }
 function check() {
-
-    using_fs   = (PROCINFO[&quot;FS&quot;] == &quot;FS&quot;)
-    using_fw   = (PROCINFO[&quot;FS&quot;] == &quot;FIELDWIDTHS&quot;)
-    using_fpat = (PROCINFO[&quot;FS&quot;] == &quot;FPAT&quot;)
-
-    if (using_fs)
-        print &quot;using FS&quot;
-    else if (using_fw)
-        print &quot;using FIELDWIDTHS&quot;
-    else if (using_fpat)
-        print &quot;using FPAT&quot;
+    switch (PROCINFO[&quot;FS&quot;]) {
+        case &quot;FS&quot; :
+            print &quot;using FS&quot;
+            break
+        case &quot;FIELDWIDTHS&quot; :
+            print &quot;using FIELDWIDTHS&quot;
+            break
+        case &quot;FPAT&quot; :
+            print &quot;using FPAT&quot;
+    }
 }&apos;</span> 
 using FS
 using FS
