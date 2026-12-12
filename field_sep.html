@@ -1020,8 +1020,9 @@ FIELDWIDTHS &#xB97C; &#xC774;&#xC6A9;&#xD574; &#xBD84;&#xB9AC;&#xD574;&#xC57C; &
 ------------------------------------------------------------------------------------
 
 <span class="hljs-comment"># &#xB2E4;&#xC74C;&#xACFC; &#xAC19;&#xC774; FIELDWIDTHS &#xC640; FS &#xBC29;&#xBC95;&#xC744; &#xAC19;&#xC774; &#xC0AC;&#xC6A9;&#xD569;&#xB2C8;&#xB2E4;.</span>
-$ objdump -t hello |        
-awk <span class="hljs-string">&apos;NR &gt; 4 &amp;&amp; NF &gt; 0 { 
+$ objdump -t a.out |
+awk <span class="hljs-string">&apos;/^SYMBOL TABLE:/,/^$/ {
+    if (/^SYMBOL TABLE:|^$/) next
     FIELDWIDTHS=&quot;16 1:7 1:*&quot;; $0=$0; f1=$1; f2=$2
     FS=FS; $0=$3;
     printf &quot;(%s) (%s) (%s) (%s) (%s)\n&quot;, f1, f2, $1, $2, $3 
